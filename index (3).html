@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TADKA — Short Videos</title>
+<style>
+:root{color-scheme:dark;--bg:#090909;--panel:#171717;--hot:#ff6a00;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px system-ui,Arial,sans-serif}
+header{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#111;position:sticky;top:0;z-index:2;border-bottom:1px solid #292929}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px;color:#ff7a00}.logo span{color:#fff}
+button{border:0;border-radius:22px;padding:10px 15px;background:var(--hot);color:#fff;font-weight:700}
+main{max-width:520px;margin:auto;padding:12px}.notice{background:#24180f;border:1px solid #61310e;color:#ffd5b3;border-radius:12px;padding:11px;margin-bottom:12px;font-size:13px}
+.upload{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel);padding:12px;border-radius:14px;margin-bottom:12px}
+.upload small{display:block;color:var(--muted);margin-top:3px}
+.feed{display:grid;gap:14px}.post{background:var(--panel);border-radius:16px;overflow:hidden}
+.video{height:min(68vh,590px);min-height:300px;background:#050505;display:flex;align-items:center;justify-content:center;position:relative}
+video{width:100%;height:100%;object-fit:contain;background:#050505}.placeholder{text-align:center;color:#bbb;padding:20px}
+.actions{display:flex;align-items:center;gap:9px;padding:12px}.actions button{background:#292929}.actions button.active{background:#8b2d08}.caption{padding:0 13px 13px}.caption b{margin-right:7px}
+input[type=file]{display:none}.empty{padding:20px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="logo">TADKA<span> 🔥</span></div><button onclick="document.getElementById('pick').click()">＋ वीडियो</button></header>
+<main>
+<div class="notice">यह TADKA का शुरुआती डेमो है। अभी वीडियो केवल इसी फोन/ब्राउज़र में दिखेगा; ऑनलाइन अकाउंट और सभी यूज़र्स के बीच शेयरिंग अभी जुड़ी नहीं है।</div>
+<div class="upload"><div><b>अपना वीडियो जोड़ें</b><small>फोन से वीडियो चुनें (डेमो)</small></div><button onclick="document.getElementById('pick').click()">चुनें</button></div>
+<input id="pick" type="file" accept="video/*">
+<section class="feed" id="feed">
+<div class="post">
+<div class="video"><div class="placeholder">🔥<br><b>TADKA में आपका स्वागत है!</b><br><small>अपना पहला वीडियो जोड़ने के लिए “वीडियो” दबाएँ।</small></div></div>
+<div class="actions"><button onclick="like(this)">♡ पसंद</button><button onclick="commentPost()">💬 कमेंट</button><button onclick="follow(this)">＋ फॉलो</button></div>
+<div class="caption"><b>@tadka</b> आपका मनोरंजन, आपका TADKA 🔥</div>
+</div>
+</section>
+</main>
+<script>
+const picker=document.getElementById('pick'),feed=document.getElementById('feed');
+picker.addEventListener('change',()=>{
+ const f=picker.files&&picker.files[0]; if(!f)return;
+ if(!f.type.startsWith('video/')){alert('कृपया वीडियो फाइल चुनें।');return;}
+ const url=URL.createObjectURL(f),post=document.createElement('article');post.className='post';
+ post.innerHTML='<div class="video"><video controls playsinline></video></div><div class="actions"><button>♡ पसंद</button><button>💬 कमेंट</button><button>＋ फॉलो</button></div><div class="caption"><b>@आप</b></div>';
+ post.querySelector('video').src=url;
+ post.querySelectorAll('.actions button')[0].onclick=function(){like(this)};
+ post.querySelectorAll('.actions button')[1].onclick=commentPost;
+ post.querySelectorAll('.actions button')[2].onclick=function(){follow(this)};
+ post.querySelector('.caption').append(document.createTextNode(' '+f.name));
+ feed.prepend(post);picker.value='';
+});
+function like(b){b.classList.toggle('active');b.textContent=b.classList.contains('active')?'♥ पसंद किया':'♡ पसंद'}
+function follow(b){b.classList.toggle('active');b.textContent=b.classList.contains('active')?'✓ फॉलो हो गया':'＋ फॉलो'}
+function commentPost(){const c=prompt('अपना कमेंट लिखें:');if(c)alert('डेमो में कमेंट: '+c)}
+</script>
+</body></html>
